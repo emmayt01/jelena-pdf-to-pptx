@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to PPTX | Vibe Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <!-- PptxGenJS -->
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            <header>
+                <a href="https://www.patreon.com/wfhlifelab" target="_blank" class="logo-link">
+                    <div class="logo">
+                        <i class="fa-solid fa-file-powerpoint"></i>
+                        <span>Jelena's PDF to PPTX 轉換器</span>
+                    </div>
+                </a>
+                <h1>將 PDF 轉換為簡報</h1>
+                <p>隱私、快速且排版完美的轉換工具。</p>
+            </header>
+
+            <div class="upload-area" id="drop-zone">
+                <div class="icon-container">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3>請將 PDF 拖曳至此</h3>
+                <p>或 <span class="browse-btn" id="browse-btn">瀏覽檔案</span></p>
+                <input type="file" id="file-input" accept=".pdf" hidden>
+            </div>
+
+            <div class="status-area" id="status-area" style="display: none;">
+                <div class="file-info">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span id="filename-display">document.pdf</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <p id="status-text">準備就緒</p>
+                <button id="convert-btn" class="convert-btn" style="margin-top: 20px;">開始轉換</button>
+            </div>
+
+            <div class="download-area" id="download-area" style="display: none;">
+                <div class="success-icon">
+                    <i class="fa-solid fa-check-circle"></i>
+                </div>
+                <h3>轉換完成！</h3>
+                <p>您的 PPTX 檔案已準備好下載。</p>
+                <button id="download-btn" class="download-btn">
+                    <i class="fa-solid fa-download"></i> 下載至電腦
+                </button>
+                <button id="reset-btn" class="reset-btn">轉換另一個檔案</button>
+            </div>
+            <!-- 使用方式 Section -->
+            <div class="instructions-card">
+                <h2><i class="fa-solid fa-chalkboard-user"></i> 使用方式</h2>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-icon">📤</div>
+                        <div class="step-content">
+                            <h3>第一步</h3>
+                            <p>把檔案上傳到這裡，轉換檔案為 pptx 並下載。</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">☁️</div>
+                        <div class="step-content">
+                            <h3>第二步</h3>
+                            <p>把 pptx 檔案上傳到 Google 雲端硬碟後，點滑鼠右鍵選「選擇開啟工具」，選「Google 簡報」。</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">🎨</div>
+                        <div class="step-content">
+                            <h3>第三步</h3>
+                            <p>每張 pptx 變成一張圖檔，點選一下圖，左下角點「編輯圖片」，開始與 AI 對話要求修改文字或移除文字。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>100% 瀏覽器技術。您的檔案絕不會離開您的電腦。</p>
+            </footer>
+        </div>
+
+        <!-- Hidden canvas for rendering -->
+        <canvas id="render-canvas" style="display: none;"></canvas>
+
+        <script src="converter.js"></script>
+</body>
+
+</html>

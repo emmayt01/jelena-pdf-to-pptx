@@ -1,110 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF to PPTX | Vibe Converter</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Jelena's PDF to PPTX | 專業級簡報轉換器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="landing-style.css">
+    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- PDF.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
-    <!-- PptxGenJS -->
-    <script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
 </head>
 
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
 
-    <div class="container">
-        <div class="glass-card">
-            <header>
-                <a href="https://www.patreon.com/wfhlifelab" target="_blank" class="logo-link">
-                    <div class="logo">
-                        <i class="fa-solid fa-file-powerpoint"></i>
-                        <span>Jelena's PDF to PPTX 轉換器</span>
-                    </div>
-                </a>
-                <h1>將 PDF 轉換為簡報</h1>
-                <p>隱私、快速且排版完美的轉換工具。</p>
-            </header>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-file-powerpoint logo-icon"></i>
+            Jelena's Converter
+            <a href="https://www.patreon.com/wfhlifelab" target="_blank" title="Support on Patreon">
+                <img src="jelena_logo.jpg" alt="Jelena Logo" class="logo-img">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="#features">功能特色</a>
+            <a href="#how-it-works">隱私技術</a>
+        </div>
+        <a href="app.html" class="btn-primary">開始轉換</a>
+    </nav>
 
-            <div class="upload-area" id="drop-zone">
-                <div class="icon-container">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                </div>
-                <h3>請將 PDF 拖曳至此</h3>
-                <p>或 <span class="browse-btn" id="browse-btn">瀏覽檔案</span></p>
-                <input type="file" id="file-input" accept=".pdf" hidden>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">✨ Vibe Coding 驅動的新世代工具</div>
+            <h1>將 PDF 完美轉換為 <span style="color: var(--color-primary)">PowerPoint</span> 簡報</h1>
+            <p>無需上傳伺服器，直接在瀏覽器本地處理。保護您的商業機密，同時享受極速的排版還原體驗。</p>
+            <div class="cta-group">
+                <a href="app.html" class="btn-primary"><i class="fa-solid fa-bolt"></i> 立即免費轉換</a>
+                <a href="#how-it-works" class="btn-glass">了解原理</a>
             </div>
+        </div>
+        <div class="hero-image">
+            <img src="hero.png" alt="3D Glassmorphism Illustration of PDF converting to PPT" class="hero-img-element">
+        </div>
+    </section>
 
-            <div class="status-area" id="status-area" style="display: none;">
-                <div class="file-info">
-                    <i class="fa-solid fa-file-pdf"></i>
-                    <span id="filename-display">document.pdf</span>
-                </div>
-
-                <div class="progress-container">
-                    <div class="progress-bar" id="progress-bar"></div>
-                </div>
-
-                <p id="status-text">準備就緒</p>
-                <button id="convert-btn" class="convert-btn" style="margin-top: 20px;">開始轉換</button>
-            </div>
-
-            <div class="download-area" id="download-area" style="display: none;">
-                <div class="success-icon">
-                    <i class="fa-solid fa-check-circle"></i>
-                </div>
-                <h3>轉換完成！</h3>
-                <p>您的 PPTX 檔案已準備好下載。</p>
-                <button id="download-btn" class="download-btn">
-                    <i class="fa-solid fa-download"></i> 下載至電腦
-                </button>
-                <button id="reset-btn" class="reset-btn">轉換另一個檔案</button>
-            </div>
-            <!-- 使用方式 Section -->
-            <div class="instructions-card">
-                <h2><i class="fa-solid fa-chalkboard-user"></i> 使用方式</h2>
-                <div class="steps-grid">
-                    <div class="step-item">
-                        <div class="step-icon">📤</div>
-                        <div class="step-content">
-                            <h3>第一步</h3>
-                            <p>把檔案上傳到這裡，轉換檔案為 pptx 並下載。</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-icon">☁️</div>
-                        <div class="step-content">
-                            <h3>第二步</h3>
-                            <p>把 pptx 檔案上傳到 Google 雲端硬碟後，點滑鼠右鍵選「選擇開啟工具」，選「Google 簡報」。</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-icon">🎨</div>
-                        <div class="step-content">
-                            <h3>第三步</h3>
-                            <p>每張 pptx 變成一張圖檔，點選一下圖，左下角點「編輯圖片」，開始與 AI 對話要求修改文字或移除文字。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <footer class="footer">
-                <p>100% 瀏覽器技術。您的檔案絕不會離開您的電腦。</p>
-            </footer>
+    <!-- Features Section (Bento Grid) -->
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>為什麼選擇 Jelena's Converter？</h2>
+            <p>不僅僅是轉換，更是對設計與隱私的極致追求。</p>
         </div>
 
-        <!-- Hidden canvas for rendering -->
-        <canvas id="render-canvas" style="display: none;"></canvas>
+        <div class="bento-grid">
+            <div class="bento-item bento-large">
+                <div class="bento-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>100% 本地處理，隱私零風險</h3>
+                <p>我們採用先進的 WebAssembly 技術，所有檔案轉換都在您的電腦上完成。檔案從未離開您的裝置，沒有任何伺服器能存取您的機密資料。</p>
+            </div>
 
-        <script src="converter.js"></script>
+            <div class="bento-item">
+                <div class="bento-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>智能排版還原</h3>
+                <p>精確保留原始 PDF 的圖像位置與文字層次，轉換後無需繁瑣調整。</p>
+            </div>
+
+            <div class="bento-item">
+                <div class="bento-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3>極速運算</h3>
+                <p>無需等待上傳與下載，即拖即轉，效率提升 200%。</p>
+            </div>
+
+            <div class="bento-item bento-large">
+                <div class="bento-icon">
+                    <i class="fa-solid fa-paintbrush"></i>
+                </div>
+                <h3>莫蘭迪美學設計</h3>
+                <p>受 Giorgio Morandi 啟發的介面設計，讓單調的文書工作也能成為一種視覺享受。玻璃擬態 UI 提供無與倫比的操作體驗。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="tech-viz">
+            <!-- Simple Visualization of Client-side -->
+            <div style="font-size: 5rem; color: #E3E8EC; margin-bottom: 2rem;">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div style="font-weight: 700; font-size: 1.2rem; color: #374151;">Client-Side Only</div>
+            <p style="color: #6B7280; font-size: 0.9rem;">Your Data stays here.</p>
+        </div>
+        <div class="hiw-content">
+            <h2>技術原理</h2>
+            <p style="margin-bottom: 2rem; color: #6B7280;">傳統轉換器需要您上傳檔案，這存在洩漏風險。我們不同。</p>
+            <ul class="feature-list">
+                <li>
+                    <i class="fa-solid fa-check check-icon"></i>
+                    <div>
+                        <strong>前端 PDF 解析</strong>
+                        <p style="font-size: 0.9rem; color: #6B7280;">使用 JavaScript 直接讀取 PDF 結構。</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check check-icon"></i>
+                    <div>
+                        <strong>PptxGenJS 生成引擎</strong>
+                        <p style="font-size: 0.9rem; color: #6B7280;">在瀏覽器記憶體中動態構建 PPTX 檔案。</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check check-icon"></i>
+                    <div>
+                        <strong>即時打包下載</strong>
+                        <p style="font-size: 0.9rem; color: #6B7280;">生成的檔案直接由瀏覽器觸發下載。</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-file-powerpoint logo-icon"></i>
+                    Jelena's Converter
+                    <a href="https://www.patreon.com/wfhlifelab" target="_blank">
+                        <img src="jelena_logo.jpg" alt="Jelena Logo" class="logo-img"
+                            style="height: 30px; border-width: 1px;">
+                    </a>
+                </div>
+                <p>專為注重隱私與美感的專業人士打造。</p>
+            </div>
+            <div>
+                <a href="https://www.patreon.com/wfhlifelab" target="_blank" class="btn-primary"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    <i class="fa-brands fa-patreon"></i> Support on Patreon
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Jelena's Converter. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>

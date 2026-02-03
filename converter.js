@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pptx = new PptxGenJS();
 
         for (let i = 1; i <= totalPages; i++) {
-            statusText.textContent = `Rendering page ${i} of ${totalPages}...`;
+            statusText.textContent = `正在渲染第 ${i} 頁，共 ${totalPages} 頁...`;
 
             const page = await pdf.getPage(i);
 
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             progressBar.style.width = progress + '%';
         }
 
-        statusText.textContent = 'Packaging PPTX...';
+        statusText.textContent = '正在打包 PPTX...';
         generatedPptx = pptx;
 
         // Show download UI
@@ -171,28 +171,28 @@ document.addEventListener('DOMContentLoaded', () => {
     downloadBtn.addEventListener('click', () => {
         console.log("Download button clicked");
         if (generatedPptx) {
-            const outName = currentFile.name.replace('.pdf', '') + '_Converted.pptx';
+            const outName = currentFile.name.replace('.pdf', '') + '_已轉換.pptx';
             console.log("Saving file as:", outName);
 
             // Show feedback that download is starting
-            downloadBtn.textContent = 'Saving...';
+            downloadBtn.textContent = '儲存中...';
             downloadBtn.disabled = true;
 
             generatedPptx.writeFile({ fileName: outName })
                 .then(fileName => {
                     console.log(`Created file: ${fileName}`);
-                    downloadBtn.textContent = 'Download Again';
+                    downloadBtn.textContent = '再次下載';
                     downloadBtn.disabled = false;
                 })
                 .catch(err => {
                     console.error("Download failed:", err);
-                    alert("Download failed: " + err.message);
-                    downloadBtn.textContent = 'Retry Download';
+                    alert("下載失敗: " + err.message);
+                    downloadBtn.textContent = '重試下載';
                     downloadBtn.disabled = false;
                 });
         } else {
             console.error("No presentation object found");
-            alert("Error: No presentation generated. Please try converting again.");
+            alert("錯誤：未生成簡報內容，請嘗試重新轉換。");
         }
     });
 
